@@ -40,5 +40,108 @@ Mentre quelle riguardanti il gestore dello stabilimento:
 - Inserimento, modifica e disattivazione di pietanze e bevande, con gestione di nome e prezzo
 - Inserimento e modifica dei turni dei dipendenti
 - Visualizzazione del totale degli incassi in un giorno o in un intervallo di date
+- Percentuale di occupazione degli ombrelloni per tipologia in una data
+- Pietanze vendute sopra la media nel periodo
+- Giornate con incassi superiori alla media del periodo
 
 Linguaggio: SQL e MySQL per la parte DB, HTML/PHP/Javascript e il browser Web per il lato web
+
+
+QUERY STATISTICHE AGGIUNTIVE
+
+1. Percentuale di occupazione degli ombrelloni per tipologia in una data
+
+La query conta gli ombrelloni occupati e quelli totali per ciascuna
+tipologia, restituendo la percentuale di occupazione. Si considera
+incluso nell'intervallo di prenotazione sia il giorno iniziale sia quello
+finale.
+
+SET @giorno = '2026-07-15';
+
+SELECT
+    om.Tipologia,
+    COUNT(DISTINCT om.IDOMBRELLONE) AS OmbrelloniTotali,
+    COUNT(DISTINCT CASE
+        WHEN pr.IDPRENOTAZIONE IS NOT NULL THEN om.IDOMBRELLONE
+    END) AS OmbrelloniOccupati,
+    ROUND(
+        100.0 * COUNT(DISTINCT CASE
+            WHEN pr.IDPRENOTAZIONE IS NOT NULL THEN om.IDOMBRELLONE
+        END) / COUNT(DISTINCT om.IDOMBRELLONE),
+        2
+    ) AS PercentualeOccupazione
+FROM OMBRELLONE AS om
+LEFT JOIN PRENOTAZIONE AS pr
+    ON pr.IDOMBRELLONE = om.IDOMBRELLONE
+   AND @giorno BETWEEN pr.DataInizio AND pr.DataFine
+GROUP BY om.Tipologia
+ORDER BY PercentualeOccupazione DESC;
+
+
+2. Pietanze vendute sopra la media nel periodo
+
+La query calcola le unità vendute e il ricavo stimato per pietanza nel
+periodo indicato, quindi mostra le cinque pietanze con vendite superiori
+alla media del periodo. Il ricavo è stimato usando il prezzo presente nel
+catalogo.
+
+WITH VenditePerPietanza AS (
+    SELECT
+        p.IDPIETANZA,
+        p.Nome,
+        SUM(cd.Quantita) AS UnitaVendute,
+        SUM(cd.Quantita * p.Prezzo) AS RicavoStimato
+    FROM ORDINE AS o
+    JOIN COMPOSTO_DA AS cd
+        ON cd.IDORDINE = o.IDORDINE
+    JOIN PIETANZA AS p
+        ON p.IDPIETANZA = cd.IDPIETANZA
+    WHERE o.Data >= '2026-07-01'
+      AND o.Data <  '2026-08-01'
+    GROUP BY p.IDPIETANZA, p.Nome
+)
+SELECT
+    v.Nome,
+    v.UnitaVendute,
+    v.RicavoStimato
+FROM VenditePerPietanza AS v
+WHERE v.UnitaVendute > (
+    SELECT AVG(v2.UnitaVendute)
+    FROM VenditePerPietanza AS v2
+)
+ORDER BY v.UnitaVendute DESC, v.RicavoStimato DESC
+LIMIT 5;
+
+Nota: i nomi delle tabelle e dei campi nelle query sono indicativi e
+vanno verificati rispetto allo schema relazionale implementato. Se
+assegna o composto_da sono rappresentate con tabelle di associazione,
+le JOIN dovranno usare tali tabelle e le rispettive chiavi esterne.
+
+
+3. Giornate con incassi superiori alla media del periodo
+
+La query calcola l'incasso totale e il numero di pagamenti per ciascun
+giorno del periodo, poi mostra le giornate il cui incasso supera la
+media giornaliera del periodo. La media considera i giorni in cui è
+stato registrato almeno un pagamento.
+
+WITH IncassiGiornalieri AS (
+    SELECT
+        DATE(DataPagamento) AS Giorno,
+        COUNT(*) AS NumeroPagamenti,
+        SUM(Importo) AS Incasso
+    FROM PAGAMENTO
+    WHERE DataPagamento >= '2026-07-01'
+      AND DataPagamento <  '2026-08-01'
+    GROUP BY DATE(DataPagamento)
+)
+SELECT
+    i.Giorno,
+    i.NumeroPagamenti,
+    i.Incasso
+FROM IncassiGiornalieri AS i
+WHERE i.Incasso > (
+    SELECT AVG(i2.Incasso)
+    FROM IncassiGiornalieri AS i2
+)
+ORDER BY i.Incasso DESC;

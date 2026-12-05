@@ -1,5 +1,5 @@
 BM_Main:
-    Fare ER (da fare assieme)
+    Fare ER V
     schema logico 
     revisione schema logico 
     crere script creazione db 
