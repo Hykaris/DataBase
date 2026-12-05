@@ -1,0 +1,296 @@
+CAPITOLO 3 - PROGETTAZIONE LOGICA
+
+3.1 Stima del volume dei dati
+
+La stima del volume dei dati individua il numero di istanze previsto per
+ciascuna entità e associazione dello schema E/R dello stabilimento balneare.
+La tavola segue l'impostazione delle due relazioni di riferimento [1, 2]
+e utilizza i concetti presenti nello schema fornito [3]. Questi valori
+costituiscono una base per le successive valutazioni degli accessi e delle
+eventuali ridondanze.
+
+Non essendo disponibili dati effettivi di esercizio dello stabilimento,
+le quantità riportate sono ipotesi di dimensionamento formulate per questo
+progetto. I PDF sono utilizzati come riferimento metodologico: i volumi
+del presente caso non sono ricavati dai loro esempi.
+
+Si considera una stagione di apertura di 150 giorni. I volumi indicano
+le istanze presenti a fine stagione, conservando tutti gli eventi del
+periodo e senza includere lo storico delle stagioni precedenti. Il volume
+di un concetto è un numero di istanze, non una misura in byte e neppure
+il numero di utenti o servizi presenti contemporaneamente.
+
+
+IPOTESI DI DIMENSIONAMENTO
+
+- Lo stabilimento dispone di 150 ombrelloni e 10 pedalò.
+
+- Sono registrati 2.500 clienti distinti. Uno stesso cliente può effettuare
+  più prenotazioni, ingressi, ordini e noleggi durante la stagione; la sua
+  anagrafica viene comunque conteggiata una sola volta.
+
+- Si registrano in media 60 prenotazioni di ombrelloni al giorno.
+  Ogni prenotazione riguarda un solo ombrellone, come previsto da assegna,
+  e può coprire più giorni. Il volume delle prenotazioni non coincide
+  quindi con il numero delle giornate di occupazione degli ombrelloni.
+
+- Si registrano in media 30 ingressi in piscina e 10 noleggi di pedalò
+  al giorno.
+
+- Si registrano in media 120 ordini al giorno: 90 al bar e 30 al ristorante.
+  Ogni ordine contiene mediamente 3 pietanze distinte, considerando
+  complessivamente gli ordini del bar e del ristorante.
+
+- Il catalogo comprende 80 pietanze: 45 del bar e 35 del ristorante.
+  Per la stagione considerata non si ipotizzano variazioni del catalogo.
+
+- Le prenotazioni conteggiate sono confermate e concluse; non si stimano
+  annullamenti. A fine stagione ogni prenotazione, ingresso, ordine e
+  noleggio risulta saldato con un unico pagamento riferito a quel servizio.
+  Non si ipotizzano pagamenti frazionati o cumulativi.
+
+- Il 5% delle istanze di ciascuna categoria di servizio riceve una
+  recensione. Si considera al massimo una recensione per prenotazione,
+  ingresso, ordine o noleggio. La percentuale si applica agli eventi,
+  non al numero dei clienti.
+
+- Sono presenti 15 dipendenti, ciascuno con un contratto stagionale e
+  una media di 240 turni individuali svolti durante la stagione.
+
+- Ai fini della stima, le categorie delle gerarchie sono considerate
+  esclusive ed esaustive: ciascuna istanza del supertipo appartiene
+  a uno solo dei sottotipi previsti.
+
+Per pagamenti, recensioni e turni si adottano le interpretazioni precisate
+nelle note di coerenza in fondo alla sezione. In particolare, ogni pagamento
+e ogni recensione si riferisce a un unico servizio della propria categoria.
+
+
+TAVOLA DEI VOLUMI
+
+Legenda: E = entità; R = associazione.
+Il punto nei valori numerici è il separatore delle migliaia.
+
+Concetto                         | Costrutto |     Volume
+---------------------------------+-----------+-----------
+OMBRELLONE                       |     E     |        150
+CLIENTE                          |     E     |      2.500
+PRENOTAZIONE                     |     E     |      9.000
+INGRESSO_PISCINA                 |     E     |      4.500
+PEDALO'                          |     E     |         10
+NOLEGGIO_PEDALO'                 |     E     |      1.500
+PIETANZA                         |     E     |         80
+PIETANZA_BAR                     |     E     |         45
+PIETANZA_RISTORANTE              |     E     |         35
+ORDINE                           |     E     |     18.000
+ORDINE_BAR                       |     E     |     13.500
+ORDINE_RISTORANTE                |     E     |      4.500
+PAGAMENTO                        |     E     |     33.000
+PAGAMENTO_OMBRELLONE             |     E     |      9.000
+PAGAMENTO_PISCINA                |     E     |      4.500
+PAGAMENTO_ORDINE                 |     E     |     18.000
+PAGAMENTO_PEDALO                 |     E     |      1.500
+RECENSIONE                       |     E     |      1.650
+RECENSIONE_OMBRELLONE            |     E     |        450
+RECENSIONE_PISCINA               |     E     |        225
+RECENSIONE_ORDINE                |     E     |        900
+RECENSIONE_PEDALO                |     E     |         75
+DIPENDENTE                       |     E     |         15
+CONTRATTO                        |     E     |         15
+TURNO                            |     E     |      3.600
+---------------------------------+-----------+-----------
+assegna                          |     R     |      9.000
+effettua                         |     R     |      9.000
+utilizza                         |     R     |      4.500
+richiede_ristorante              |     R     |     18.000
+usa                              |     R     |      1.500
+richiesto                        |     R     |      1.500
+composto_da                      |     R     |     54.000
+pagato_prenotazione              |     R     |      9.000
+pagato_piscina                   |     R     |      4.500
+pagato_ristorante                |     R     |     18.000
+pagato_pedalo                    |     R     |      1.500
+emissione_prenotazione           |     R     |        450
+emissione_piscina                |     R     |        225
+emissione_ristorante             |     R     |        900
+emissione_pedalo                 |     R     |         75
+assunzione                       |     R     |         15
+lavora                           |     R     |      3.600
+
+La tavola comprende tutte le 25 entità, inclusi i sottotipi, e le
+17 associazioni nominate nello schema E/R.
+
+
+CRITERI DI CALCOLO DELLE ENTITÀ
+
+Attrezzature, clienti e catalogo
+I volumi di OMBRELLONE, PEDALO', CLIENTE e DIPENDENTE sono assunti
+direttamente. Le anagrafiche e le attrezzature non vengono moltiplicate
+per i giorni di apertura. Per il catalogo:
+
+  PIETANZA = 45 + 35 = 80.
+
+Prenotazioni, ingressi e noleggi
+Il volume stagionale degli eventi si ottiene moltiplicando il numero
+medio giornaliero per i 150 giorni di apertura:
+
+  PRENOTAZIONE    = 60 x 150 = 9.000.
+  INGRESSO_PISCINA = 30 x 150 = 4.500.
+  NOLEGGIO_PEDALO' = 10 x 150 = 1.500.
+
+Ordini
+Si calcolano separatamente i due sottotipi e si ricava il supertipo:
+
+  ORDINE_BAR        = 90 x 150 = 13.500.
+  ORDINE_RISTORANTE = 30 x 150 = 4.500.
+  ORDINE            = 13.500 + 4.500 = 18.000.
+
+Pagamenti
+Con un pagamento per ciascun servizio registrato e saldato:
+
+  PAGAMENTO_OMBRELLONE = 9.000.
+  PAGAMENTO_PISCINA    = 4.500.
+  PAGAMENTO_ORDINE     = 18.000.
+  PAGAMENTO_PEDALO     = 1.500.
+  PAGAMENTO = 9.000 + 4.500 + 18.000 + 1.500 = 33.000.
+
+Recensioni
+Applicando il tasso ipotizzato del 5% a ciascuna categoria:
+
+  RECENSIONE_OMBRELLONE = 9.000 x 5% = 450.
+  RECENSIONE_PISCINA    = 4.500 x 5% = 225.
+  RECENSIONE_ORDINE     = 18.000 x 5% = 900.
+  RECENSIONE_PEDALO     = 1.500 x 5% = 75.
+  RECENSIONE = 450 + 225 + 900 + 75 = 1.650.
+
+Contratti e turni
+Ogni dipendente ha un contratto nella stagione considerata e svolge
+mediamente 240 turni individuali:
+
+  CONTRATTO = 15 x 1 = 15.
+    SPIAGGIA: 6
+    BAR E RISTORANTE: 9
+  TURNO     = 15 x 240 = 3.600.
+  7-14/14-21
+
+
+CRITERI DI CALCOLO DELLE ASSOCIAZIONI
+
+La partecipazione (1,1) di un'entità a un'associazione binaria implica
+che ciascuna sua istanza contribuisca con una sola istanza associativa.
+Pertanto:
+
+- assegna ed effettua hanno entrambe volume 9.000, perché ogni
+  PRENOTAZIONE è associata a un ombrellone e a un cliente.
+
+- utilizza ha volume 4.500, perché ogni INGRESSO_PISCINA è associato
+  a un solo cliente.
+
+- richiede_ristorante ha volume 18.000, perché ogni ORDINE è associato
+  a un solo cliente.
+
+- usa e richiesto hanno entrambe volume 1.500, perché ogni
+  NOLEGGIO_PEDALO' è associato a un cliente e a un pedalò.
+
+- assunzione ha volume 15, perché ogni CONTRATTO riguarda un solo
+  dipendente. Il valore coincide con quello di DIPENDENTE soltanto
+  per l'ipotesi di un contratto stagionale a persona: lo schema ammette
+  più contratti per lo stesso dipendente.
+
+- lavora ha volume 3.600, perché ogni TURNO riguarda un solo dipendente.
+  Due dipendenti che lavorano nello stesso intervallo contribuiscono
+  con due turni individuali distinti.
+
+Per composto_da si utilizza il numero medio di pietanze distinte
+contenute in un ordine:
+
+  composto_da = 18.000 x 3 = 54.000.
+
+L'attributo Quantita esprime quante unità della stessa pietanza sono
+richieste nell'ordine. Ad esempio, tre unità della medesima pietanza
+producono una sola istanza di composto_da con Quantita pari a 3.
+
+Nell'interpretazione per categoria adottata, le associazioni pagato_*
+hanno volume pari ai rispettivi sottotipi di PAGAMENTO: 9.000, 4.500,
+18.000 e 1.500. L'uguaglianza con i volumi dei servizi deriva dalla
+quota di pagamenti ipotizzata al 100%, non dalla cardinalità (0,1),
+che consente anche l'assenza del pagamento.
+
+Analogamente, le associazioni emissione_* hanno volume pari ai
+rispettivi sottotipi di RECENSIONE: 450, 225, 900 e 75. Si riferiscono
+al 5% dei servizi, rispettando il limite di una recensione per evento.
+
+
+NOTE DI LETTURA E DI COERENZA CON LO SCHEMA E/R
+
+1. Gerarchie e conteggi
+
+   I sottotipi sono riportati esplicitamente, come nella prima relazione
+   di riferimento. Le loro istanze sono anche istanze del supertipo:
+
+   PIETANZA = PIETANZA_BAR + PIETANZA_RISTORANTE.
+   ORDINE = ORDINE_BAR + ORDINE_RISTORANTE.
+   PAGAMENTO = somma dei quattro sottotipi di pagamento.
+   RECENSIONE = somma dei quattro sottotipi di recensione.
+
+   Non si deve sommare indiscriminatamente il volume di tutte le righe
+   per ottenere un totale di oggetti distinti. Le gerarchie non sono
+   conteggiate come ulteriori associazioni R; la tavola precede la scelta
+   di come tradurle nel modello relazionale.
+
+2. Nomi delle associazioni degli ordini
+
+   Le associazioni richiede_ristorante, pagato_ristorante ed
+   emissione_ristorante sono collegate al supertipo ORDINE nell'immagine.
+   I loro volumi comprendono quindi gli ordini del bar e del ristorante.
+   La tavola mantiene le etichette originali dello schema.
+
+3. Interpretazione dei collegamenti di pagamenti e recensioni
+
+   Nell'immagine le quattro associazioni pagato_* sono collegate
+   direttamente a PAGAMENTO, tutte con cardinalità (1,1) su tale lato.
+   Lo stesso avviene per emissione_* rispetto a RECENSIONE. Interpretati
+   letteralmente, questi vincoli impongono che ogni pagamento e ogni
+   recensione siano collegati contemporaneamente a tutti e quattro
+   i tipi di servizio.
+
+   La presente stima adotta invece il significato suggerito dai sottotipi:
+   ciascun pagamento e ciascuna recensione riguarda un unico servizio
+   della categoria corrispondente. I volumi della tavola non sono dunque
+   compatibili con la lettura letterale di quei collegamenti (1,1).
+
+   Per rendere il disegno coerente con questa interpretazione, ogni
+   associazione può essere collegata al sottotipo corrispondente:
+   pagato_prenotazione a PAGAMENTO_OMBRELLONE, pagato_piscina a
+   PAGAMENTO_PISCINA, pagato_ristorante a PAGAMENTO_ORDINE e
+   pagato_pedalo a PAGAMENTO_PEDALO; analogamente per le recensioni.
+   Si mantiene (1,1) sul sottotipo e (0,1) sul servizio.
+
+4. Identificazione dei turni
+
+   Nello schema TURNO è identificato dal dipendente, da OraInizio e
+   da OraFine. Se gli ultimi due attributi rappresentano soltanto orari,
+   non distinguono turni uguali svolti dallo stesso dipendente in giorni
+   diversi. Il volume di 3.600 considera turni giornalieri distinti e
+   presuppone che sia rappresentata anche la data, ad esempio
+   nell'identificatore del turno oppure mediante valori completi
+   di data e ora.
+
+
+RIFERIMENTI
+
+[1] Gruppo1456_Relazione(1).pdf, pagina 14:
+    Capitolo 3 - Progettazione logica, 3.1 Stima del volume dei dati.
+
+[2] Gruppo1701_Relazione(1).pdf, pagina 12:
+    Progettazione logica, Stima del volume dei dati.
+
+[3] Immagine dello schema E/R "Stabilimento Balneare/1" fornita
+    con la richiesta.
+
+
+
+
+
+COSE DA RIGUARDARE
+CONTROLLA CON ALE I NUMERI SCRITTI
