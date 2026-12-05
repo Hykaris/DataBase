@@ -1,7 +1,9 @@
 BM_Main:
     Fare ER V
-    schema logico 
-    revisione schema logico 
+    Tabella operazioni
+    schema di navigazione e tabella deegli accessi (come uomo palestra)
+    raffinamento schema ER con passaggio a modello relazionale 
+    revisione del tutto 
     crere script creazione db 
     revisione script creaizione db
 

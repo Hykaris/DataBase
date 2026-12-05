@@ -141,27 +141,27 @@ medio giornaliero per i 150 giorni di apertura:
 Ordini
 Si calcolano separatamente i due sottotipi e si ricava il supertipo:
 
-  ORDINE_BAR        = 90 x 150 = 13.500.
+  ORDINE_BAR        = 120 x 150 = 18.000.
   ORDINE_RISTORANTE = 30 x 150 = 4.500.
-  ORDINE            = 13.500 + 4.500 = 18.000.
+  ORDINE            = 18.000 + 4.500 = 22.500.
 
 Pagamenti
 Con un pagamento per ciascun servizio registrato e saldato:
 
   PAGAMENTO_OMBRELLONE = 9.000.
   PAGAMENTO_PISCINA    = 4.500.
-  PAGAMENTO_ORDINE     = 18.000.
+  PAGAMENTO_ORDINE     = 22.500.
   PAGAMENTO_PEDALO     = 1.500.
-  PAGAMENTO = 9.000 + 4.500 + 18.000 + 1.500 = 33.000.
+  PAGAMENTO = 9.000 + 4.500 + 22.500 + 1.500 = 27.500.
 
 Recensioni
 Applicando il tasso ipotizzato del 5% a ciascuna categoria:
 
   RECENSIONE_OMBRELLONE = 9.000 x 5% = 450.
   RECENSIONE_PISCINA    = 4.500 x 5% = 225.
-  RECENSIONE_ORDINE     = 18.000 x 5% = 900.
+  RECENSIONE_ORDINE     = 22.500 x 5% = 112.
   RECENSIONE_PEDALO     = 1.500 x 5% = 75.
-  RECENSIONE = 450 + 225 + 900 + 75 = 1.650.
+  RECENSIONE = 450 + 225 + 112 + 75 = 862.
 
 Contratti e turni
 Ogni dipendente ha un contratto nella stagione considerata e svolge

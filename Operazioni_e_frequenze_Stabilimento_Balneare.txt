@@ -1,0 +1,639 @@
+CAPITOLO 3 - PROGETTAZIONE LOGICA
+
+3.2 Descrizione delle operazioni principali e stima della loro frequenza
+
+Si individuano le operazioni necessarie a soddisfare le funzionalità
+descritte nella traccia dell'elaborato [1]. Per ciascuna operazione vengono
+specificati l'attore, i dati richiesti e il risultato atteso; viene inoltre
+stimato il numero di esecuzioni nel periodo di riferimento.
+
+L'impostazione riprende le sezioni dedicate alle operazioni nelle due
+relazioni di esempio [2, 3]. Le frequenze sono formulate per lo stabilimento
+balneare e sono raccordate all'ultima stima dei volumi fornita [4],
+utilizzando la traccia aggiornata [1] come riferimento funzionale.
+La traccia definisce le funzionalità, ma non ne indica le frequenze d'uso.
+I valori proposti costituiscono quindi ipotesi di carico, da aggiornare
+qualora diventino disponibili dati di esercizio.
+
+
+3.2.1 Criteri e ipotesi per la stima
+
+Periodo di riferimento
+Si considera una stagione di 150 giorni di apertura, come nella sezione
+3.1. Per convertire le frequenze mensili si assumono, soltanto ai fini
+del dimensionamento, 5 mesi convenzionali di 30 giorni.
+Per quantificare anche la creazione delle anagrafiche si aggiunge l'ipotesi
+di un primo avvio, con archivi inizialmente vuoti: questa è un'ipotesi
+specifica della presente sezione, non un dato già dichiarato nei volumi.
+Le operazioni di predisposizione iniziale sono indicate separatamente
+dalle normali attività svolte durante la stagione.
+
+Dotazione e capienza
+I due allegati aggiornati concordano su 150 ombrelloni, numerati da 1
+a 150. La ripartizione tra ombrelloni VIP, family e standard non è
+specificata e non viene assunta come dato noto.
+Per i pedalò rimane una discordanza: la traccia ne indica 5, mentre
+la tavola dei volumi ne riporta 10. Questa differenza non viene considerata
+risolta. L'operazione di noleggio verifica i mezzi effettivamente censiti
+e disponibili; la frequenza di 10 noleggi al giorno è compatibile
+con entrambe le dotazioni, grazie al riutilizzo dei mezzi.
+
+Il limite di 20 ingressi in piscina viene interpretato, per questa stima,
+come capienza massima di 20 persone contemporaneamente presenti. La traccia
+non precisa se il limite sia contemporaneo o giornaliero: l'interpretazione
+adottata permette di mantenere 30 ingressi al giorno grazie al ricambio
+degli utenti. Un limite di 20 ingressi complessivi al giorno richiederebbe
+invece una revisione dei volumi e delle frequenze della piscina.
+
+Carico dei servizi
+Si mantengono le seguenti medie giornaliere della sezione 3.1:
+
+- 60 prenotazioni di ombrelloni;
+- 30 ingressi in piscina;
+- 10 noleggi di pedalò;
+- 120 ordini, di cui 90 al bar e 30 al ristorante;
+- un pagamento per ogni prenotazione, ingresso, noleggio e ordine;
+- una recensione per il 5% degli eventi di ciascuna categoria.
+
+Si assume che ogni ingresso in piscina e ogni noleggio si concludano
+nella stessa giornata e che la chiusura sia registrata nel sistema.
+Le prenotazioni considerate nel carico sono confermate e concluse;
+non si stimano annullamenti. Tutti i servizi risultano saldati a fine
+stagione, pur potendo essere ancora privi di pagamento durante il periodo.
+
+Clienti, personale e catalogo
+Con l'ipotesi aggiuntiva di archivio inizialmente vuoto, i 2.500 clienti
+stimati a fine stagione corrispondono a 2.500 registrazioni nel periodo.
+I 15 dipendenti e i rispettivi 15 contratti sono registrati all'avvio;
+il file dei volumi ripartisce l'organico in 6 addetti alla spiaggia e
+9 al bar e ristorante. Ciascun dipendente ha una media di 240 turni
+nella stagione, per 3.600 assegnazioni complessive.
+
+Si mantiene l'ipotesi esplicita di catalogo invariato contenuta nella nuova
+sezione 3.1: vengono caricate 80 pietanze all'avvio, 45 del bar e 35 del
+ristorante, senza ulteriori inserimenti, modifiche o disattivazioni
+nel carico ordinario stagionale. Le operazioni di manutenzione rimangono
+funzionalità previste dalla traccia e sono definite nel seguito; la loro
+frequenza stagionale nulla descrive lo scenario assunto e non ne esclude
+l'implementazione. Un successivo scenario con variazioni del catalogo
+richiederà di rivedere le frequenze e gli eventuali volumi interessati.
+
+Unità di conteggio
+La frequenza indica quante volte viene eseguita un'operazione completa,
+non quanti record essa legge o scrive. Un ordine con tre pietanze distinte
+è una sola esecuzione dell'operazione di registrazione dell'ordine.
+I controlli di disponibilità e le verifiche interne alle scritture fanno
+parte dell'operazione stessa e non si sommano come ulteriori esecuzioni.
+Le consultazioni autonome della disponibilità sono invece conteggiate
+separatamente quando richieste dall'utente.
+
+Un inserimento di turno riguarda l'assegnazione di un dipendente a una
+fascia oraria in una data. Il file dei volumi indica le fasce 07:00-14:00
+e 14:00-21:00: due fasce distinte assegnate alla stessa persona nello stesso
+giorno costituiscono due turni. I 240 turni per dipendente in 150 giorni
+implicano una media di 1,6 assegnazioni giornaliere per persona; lo scenario
+presuppone quindi la possibilità di assegnare entrambe le fasce nello
+stesso giorno. Con un massimo di una fascia al giorno per dipendente,
+3.600 turni non sarebbero compatibili con 15 persone in 150 giorni.
+Le medie giornaliere degli inserimenti non implicano che la pianificazione
+avvenga ogni giorno: più assegnazioni possono essere preparate in anticipo
+nella stessa sessione, contando separatamente ciascun turno.
+
+Classificazione
+Tutte le operazioni sono considerate interattive (I), perché eseguite
+su richiesta del cliente o del gestore. Anche un riepilogo mensile rimane
+interattivo se viene richiesto dal gestore. La periodicità della richiesta
+non lo rende automaticamente un'elaborazione batch.
+
+Nelle descrizioni e nella tavola si usa inoltre:
+
+  L = consultazione, senza modifica dei dati;
+  S = operazione che modifica dati, includendo gli eventuali controlli
+      in lettura necessari prima della scrittura.
+
+Le operazioni O25-O30 rendono esplicite le registrazioni necessarie per
+gestire i servizi e il personale descritti dalla traccia, anche se non
+sono tutte elencate singolarmente tra le funzionalità dell'interfaccia.
+Le recensioni sono riferite a tutte le categorie di servizio, come
+previsto dalla descrizione generale della traccia e dai sottotipi dell'E/R.
+
+
+3.2.2 Definizione delle operazioni
+
+O01 - Registrazione di un cliente
+Attore: cliente oppure gestore per conto del cliente. Modalità: S.
+Dati richiesti: nome, cognome, email e numero di telefono.
+Risultato: inserimento di una nuova istanza di CLIENTE con identificativo
+univoco. La stessa registrazione non viene conteggiata due volte perché
+può essere eseguita da attori differenti.
+
+O02 - Modifica dei dati di contatto
+Attore: cliente. Modalità: S.
+Dati richiesti: identificativo del cliente e nuovi valori di email e/o
+numero di telefono. Risultato: aggiornamento dei contatti del cliente
+senza creare una nuova anagrafica.
+
+O03 - Consultazione dei servizi e dei menu con i prezzi
+Attore: cliente. Modalità: L.
+Dati richiesti: servizio o categoria desiderata e data di consultazione.
+Risultato: elenco dei servizi e delle tariffe applicabili; per bar e
+ristorante, elenco delle pietanze disponibili con nome e prezzo.
+Il menu corrente comprende le pietanze entrate nel menu e non ancora
+disattivate alla data considerata. La fonte delle tariffe degli altri
+servizi deve essere esplicitata nel progetto, come precisato nelle note.
+
+O04 - Ricerca degli ombrelloni disponibili
+Attore: cliente oppure gestore. Modalità: L.
+Dati richiesti: giorno o intervallo di date; eventuali filtri per tipologia
+e numero dell'ombrellone. Risultato: elenco degli ombrelloni privi di
+prenotazioni valide sovrapposte all'intero intervallo richiesto.
+Si considerano incluse sia la data iniziale sia la data finale;
+le prenotazioni annullate non occupano l'ombrellone.
+
+O05 - Registrazione di una prenotazione
+Attore: cliente oppure gestore per conto del cliente. Modalità: S.
+Dati richiesti: cliente, ombrellone, date di inizio e fine, lettini e sedie
+richiesti. L'operazione verifica la disponibilità per tutto l'intervallo
+e i limiti dell'ombrellone, determina l'importo applicabile e inserisce
+PRENOTAZIONE con stato, importo e collegamenti effettua e assegna.
+Il controllo e l'inserimento devono impedire prenotazioni sovrapposte
+anche in presenza di richieste contemporanee.
+
+O06 - Registrazione di un pagamento
+Attore: cliente oppure gestore. Modalità: S.
+Dati richiesti: categoria e identificativo del servizio, data, importo
+e metodo di pagamento. Risultato: registrazione di un PAGAMENTO e del
+relativo sottotipo, collegati a una sola prenotazione, ingresso, ordine
+o noleggio. Si verifica che il servizio non abbia già un pagamento.
+Nel carico assunto il pagamento salda l'intero importo del servizio.
+
+O07 - Inserimento di una recensione
+Attore: cliente che ha utilizzato il servizio. Modalità: S.
+Dati richiesti: servizio utilizzato, voto da 1 a 5, eventuale commento
+e data della recensione. Risultato: inserimento di RECENSIONE e del
+sottotipo corrispondente. Si verificano l'effettivo utilizzo da parte
+del cliente e l'assenza di una recensione precedente per lo stesso evento.
+
+O08 - Consultazione dello storico personale
+Attore: cliente. Modalità: L.
+Dati richiesti: cliente ed eventuale intervallo temporale.
+Risultato: prenotazioni del cliente e pagamenti effettuati, compresi quelli
+per i servizi extra. I pagamenti vengono ricondotti al cliente tramite
+la prenotazione, l'ingresso, l'ordine o il noleggio cui si riferiscono.
+
+O09 - Consultazione delle prenotazioni di una giornata
+Attore: gestore. Modalità: L.
+Dati richiesti: data di interesse. Risultato: elenco delle prenotazioni
+il cui intervallo comprende la data, con cliente, ombrellone e stato.
+Le eventuali prenotazioni annullate sono riconoscibili dallo stato e
+non concorrono ai conteggi di occupazione.
+
+O10 - Calcolo dell'occupazione degli ombrelloni
+Attore: gestore. Modalità: L.
+Dati richiesti: data e modalità di riepilogo, complessiva o per tipologia.
+Risultato: numero di ombrelloni distinti occupati e percentuale rispetto
+alla dotazione totale. Il dettaglio per tipologia usa, per ogni categoria,
+gli ombrelloni occupati e quelli esistenti della stessa tipologia.
+Il calcolo è precisato al paragrafo 3.2.5.
+
+O11 - Consultazione delle recensioni di un servizio
+Attore: gestore; cliente per la consultazione dei feedback. Modalità: L.
+Dati richiesti: categoria o servizio di interesse, eventuale periodo.
+Risultato: elenco delle recensioni pertinenti, con voto, commento e data.
+La frequenza riportata comprende complessivamente le richieste dei due
+attori, senza duplicare la medesima consultazione.
+
+O12 - Conteggio degli utilizzatori dei servizi nell'ultimo mese
+Attore: gestore. Modalità: L.
+Dati richiesti: mese di riferimento; per impostazione iniziale, ultimo
+mese solare concluso. Risultato: numero di clienti registrati distinti
+che hanno utilizzato ombrelloni, piscina, bar, ristorante e pedalò.
+Un cliente viene contato una sola volta all'interno di ciascuna categoria,
+anche se ha effettuato più utilizzi. Le categorie sono presentate insieme
+nella stessa esecuzione dell'operazione.
+
+O13 - Individuazione delle pietanze più ordinate
+Attore: gestore. Modalità: L.
+Dati richiesti: periodo di interesse, per impostazione iniziale la stagione
+considerata. Risultato: pietanze con la maggiore quantità complessivamente
+ordinata, separatamente per bar e ristorante. Si somma composto_da.Quantita
+negli ordini del periodo e si restituiscono tutti gli eventuali pari merito.
+Una sola esecuzione produce entrambi i risultati, bar e ristorante.
+
+O14 - Consultazione dello storico dei dipendenti
+Attore: gestore. Modalità: L.
+Dati richiesti: eventuale dipendente e periodo.
+Risultato: anagrafiche dei dipendenti e relativi contratti, con periodi
+di impiego e dati contrattuali, includendo i rapporti conclusi conservati
+nell'archivio. Nella stima corrente lo storico comprende la sola stagione
+considerata; non vengono aggiunti implicitamente dati di anni precedenti.
+
+O15 - Consultazione dei turni
+Attore: gestore. Modalità: L.
+Dati richiesti: giorno o intervallo di date ed eventuale dipendente.
+Risultato: elenco dei turni individuali con dipendente, giorno e orari
+di inizio e fine. La rappresentazione della data del turno è un presupposto
+da rendere esplicito nello schema, come già indicato nella sezione 3.1.
+
+O16 - Inserimento di una pietanza o bevanda
+Attore: gestore. Modalità: S.
+Dati richiesti: nome, prezzo, categoria bar/ristorante e data di ingresso
+nel menu. Risultato: inserimento di PIETANZA e del sottotipo appropriato.
+L'operazione consente il caricamento iniziale e l'eventuale introduzione
+di nuove voci. Nello scenario stimato viene eseguita soltanto all'avvio,
+per inserire le 80 pietanze previste.
+
+O17 - Modifica di una pietanza o bevanda
+Attore: gestore. Modalità: S.
+Dati richiesti: identificativo della pietanza, nuovo nome e/o nuovo prezzo.
+Risultato: aggiornamento dei dati correnti della voce di catalogo.
+Gli importi già registrati negli ordini e nei pagamenti restano quelli
+relativi alle operazioni effettuate; non vengono ricalcolati al nuovo prezzo.
+
+O18 - Disattivazione di una pietanza o bevanda
+Attore: gestore. Modalità: S.
+Dati richiesti: identificativo della pietanza e data di uscita dal menu.
+Risultato: la pietanza non è più disponibile per i nuovi ordini dalla data
+di disattivazione. L'anagrafica e i riferimenti negli ordini precedenti
+sono conservati; la disattivazione non equivale a una cancellazione.
+
+O19 - Inserimento di un turno individuale
+Attore: gestore. Modalità: S.
+Dati richiesti: dipendente, data e orari di inizio e fine.
+Risultato: inserimento di TURNO e collegamento lavora. Si verificano
+la coerenza degli orari, la copertura del periodo contrattuale e l'assenza
+di sovrapposizioni con altri turni dello stesso dipendente.
+L'unità di conteggio è l'assegnazione a una fascia in una data. Due fasce
+adiacenti della stessa giornata sono distinte e non si sovrappongono.
+
+O20 - Modifica di un turno individuale
+Attore: gestore. Modalità: S.
+Dati richiesti: turno da modificare e nuova assegnazione temporale.
+Risultato: aggiornamento del turno esistente, ripetendo i controlli previsti
+per l'inserimento. L'operazione non aumenta il numero di turni registrati.
+
+O21 - Consultazione degli incassi di un giorno o di un periodo
+Attore: gestore. Modalità: L.
+Dati richiesti: giorno oppure date iniziale e finale.
+Risultato: somma di PAGAMENTO.Importo per i pagamenti la cui DataPagamento
+appartiene al periodo selezionato. Il valore comprende tutti i servizi,
+conteggiando ogni pagamento una sola volta.
+
+O22 - Individuazione delle pietanze vendute sopra la media
+Attore: gestore. Modalità: L.
+Dati richiesti: periodo di interesse.
+Risultato: per bar e ristorante, pietanze la cui quantità complessivamente
+ordinata supera la media delle quantità delle pietanze offerte nel periodo.
+La base della media comprende anche le pietanze offerte ma mai ordinate.
+Una singola esecuzione produce il riepilogo per entrambe le categorie.
+
+O23 - Individuazione delle giornate con incassi sopra la media
+Attore: gestore. Modalità: L.
+Dati richiesti: intervallo di date appartenente alla stagione considerata.
+Risultato: giornate il cui incasso supera l'incasso medio giornaliero del
+periodo. La media comprende tutti i giorni dell'intervallo, anche quelli
+con incasso nullo, e viene calcolata sui pagamenti effettivamente registrati.
+
+O24 - Monitoraggio dei pagamenti
+Attore: gestore. Modalità: L.
+Dati richiesti: eventuali filtri per cliente, categoria di servizio,
+periodo e stato del pagamento.
+Risultato: elenco dei servizi con relativo pagamento, quando presente,
+e individuazione di quelli ancora privi di pagamento. L'assenza di
+un pagamento è distinta dalla sua presenza; non si introducono pagamenti
+parziali, esclusi dalle ipotesi della stima.
+
+O25 - Registrazione di un ordine del bar o del ristorante
+Attore: gestore o personale addetto, su richiesta del cliente. Modalità: S.
+Dati richiesti: cliente, categoria, data, pietanze e quantità.
+Risultato: inserimento di ORDINE, del sottotipo, del collegamento
+richiede_ristorante e delle istanze di composto_da; registrazione
+dell'importo totale. Ogni ordine contiene almeno una pietanza disponibile
+e della categoria appropriata, con quantità positiva. Le unità ripetute
+della stessa pietanza sono raccolte nella stessa riga tramite Quantita.
+Il pagamento è registrato mediante O06 e non è incluso nella frequenza O25.
+
+O26 - Registrazione di un ingresso in piscina
+Attore: gestore o personale addetto. Modalità: S.
+Dati richiesti: cliente, data, orario di ingresso e prezzo.
+Risultato: verifica della capienza residua e registrazione di
+INGRESSO_PISCINA con collegamento utilizza. L'ingresso è ammesso soltanto
+se, dopo la registrazione, le presenze contemporanee non superano 20.
+Il controllo e la registrazione devono mantenere valido il limite anche
+in presenza di richieste contemporanee.
+
+O27 - Registrazione dell'uscita dalla piscina
+Attore: gestore o personale addetto. Modalità: S.
+Dati richiesti: ingresso aperto e orario di uscita.
+Risultato: aggiornamento di OrarioUscita nell'ingresso già registrato.
+L'uscita libera un posto per gli ingressi successivi e non crea una nuova
+istanza di INGRESSO_PISCINA.
+
+O28 - Avvio di un noleggio di pedalò
+Attore: gestore o personale addetto. Modalità: S.
+Dati richiesti: cliente, pedalò, data, ora di inizio e prezzo applicabile.
+Risultato: verifica di un pedalò libero tra quelli censiti e inserimento di
+NOLEGGIO_PEDALO' con collegamenti usa e richiesto. Il controllo impedisce
+utilizzi sovrapposti dello stesso mezzo. Il pagamento è registrato con O06.
+
+O29 - Registrazione della restituzione di un pedalò
+Attore: gestore o personale addetto. Modalità: S.
+Dati richiesti: noleggio aperto e ora di restituzione.
+Risultato: valorizzazione di OraFine nel noleggio esistente e conseguente
+disponibilità del mezzo per un nuovo utilizzo. L'operazione non crea
+un nuovo noleggio.
+
+O30 - Registrazione di un'assunzione e del contratto
+Attore: gestore. Modalità: S.
+Dati richiesti: dipendente o suoi dati anagrafici, ruolo, inizio e fine
+del contratto, salario. Risultato: registrazione di CONTRATTO e associazione
+assunzione, creando anche DIPENDENTE quando l'anagrafica non è presente.
+Nel primo avvio ipotizzato, le 15 esecuzioni iniziali producono
+15 nuove anagrafiche e 15 contratti; non sono 30 esecuzioni dell'operazione.
+
+
+3.2.3 Tavola delle operazioni e delle frequenze
+
+Tutte le operazioni hanno tipo I (interattivo).
+Le frequenze sono complessive per lo stabilimento: non vanno moltiplicate
+nuovamente per il numero dei clienti, dei dipendenti o dei gestori.
+Le quantità della colonna finale includono gli eventuali caricamenti
+all'avvio. Il punto separa le migliaia; la virgola indica i decimali.
+
+Cod | M | Operazione                         | Frequenza media            | Tot. stag.
+--------------------------------------------------------------------------------------
+O01 | S | Registrazione cliente              | 2.500/stagione             |      2.500
+O02 | S | Modifica contatti cliente          | 50/mese                    |        250
+O03 | L | Servizi, menu e prezzi             | 240/giorno                 |     36.000
+O04 | L | Ricerca ombrelloni disponibili     | 100/giorno                 |     15.000
+O05 | S | Registrazione prenotazione         | 60/giorno                  |      9.000
+O06 | S | Registrazione pagamento            | 220/giorno                 |     33.000
+O07 | S | Inserimento recensione             | 11/giorno                  |      1.650
+O08 | L | Storico personale (utente)         | 5/mese                     |         25
+O09 | L | Prenotazioni della giornata        | 4/giorno                   |        600-
+O10 | L | Occupazione totale/per tipologia   | 4/giorno                   |        600-
+O11 | L | Recensioni per servizio            | 10/giorno                  |      1.500
+O12 | L | Utilizzatori dei servizi nel mese  | 1/mese                     |          5-
+O13 | L | Pietanze più ordinate              | 1/giorno                   |        150-
+O14 | L | Storico dipendenti e contratti     | 1/mese                     |          5
+O15 | L | Consultazione turni                | 2/giorno                   |        300
+O16 | S | Inserimento pietanza/bevanda       | 80 all'avvio; 0 in seguito |         80
+O17 | S | Modifica pietanza/bevanda          | 0 nello scenario assunto   |          0
+O18 | S | Disattivazione pietanza/bevanda    | 0 nello scenario assunto   |          0
+O19 | S | Inserimento turno individuale      | 3.600/stagione             |      3.600
+O20 | S | Modifica turno individuale         | 180/stagione               |        180
+O21 | L | Riepilogo incassi                  | 1/giorno                   |        150
+O22 | L | Pietanze vendute sopra la media    | 1/mese                     |          5
+O23 | L | Giornate con incassi sopra media   | 1/mese                     |          5
+O24 | S | Registrazione ordine bar/ristorante| 120/giorno                 |     18.000
+O25 | S | Ingresso piscina                   | 30/giorno                  |      4.500
+O26 | S | Uscita piscina                     | 30/giorno                  |      4.500
+O27 | S | Avvio noleggio pedalò              | 10/giorno                  |      1.500
+O28 | S | Restituzione pedalò                | 10/giorno                  |      1.500
+O29 | S | Assunzione e contratto             | 15 all'avvio               |         15
+
+Le frequenze giornaliere sono medie di carico, non limiti di servizio.
+Le 16,67 registrazioni di clienti e i 24 inserimenti di turni al giorno
+sono medie equivalenti; i totali di riferimento rimangono rispettivamente
+2.500 e 3.600. La media dei clienti è arrotondata e non va usata
+per ricalcolare il totale. Anche le frequenze di 1,5 o 0,5 recensioni
+al giorno nei sottocasi indicano medie, non esecuzioni frazionarie.
+
+
+3.2.4 Motivazione delle frequenze e raccordo con i volumi
+
+Operazioni determinate dal carico dei servizi
+
+  O05: 60 prenotazioni/giorno x 150 giorni = 9.000 prenotazioni.
+
+  O25: (90 ordini bar + 30 ordini ristorante)/giorno x 150 giorni
+       = 13.500 + 4.500 = 18.000 ordini.
+
+  O26: 30 ingressi/giorno x 150 giorni = 4.500 ingressi.
+
+  O28: 10 noleggi/giorno x 150 giorni = 1.500 noleggi.
+
+  O06: (60 + 30 + 120 + 10) pagamenti/giorno = 220 pagamenti/giorno;
+       220 x 150 = 33.000 pagamenti nella stagione.
+
+  O07: 5% dei servizi di ciascuna categoria:
+       ombrelloni: 60 x 5% = 3 recensioni/giorno, 450 nella stagione;
+       piscina: 30 x 5% = 1,5 recensioni/giorno, 225 nella stagione;
+       ordini: 120 x 5% = 6 recensioni/giorno, 900 nella stagione;
+       pedalò: 10 x 5% = 0,5 recensioni/giorno, 75 nella stagione.
+       Totale: 3 + 1,5 + 6 + 0,5 = 11 recensioni/giorno;
+       11 x 150 = 1.650 recensioni nella stagione.
+
+Le frequenze delle categorie di O06 e O07 sono una ripartizione del totale,
+non operazioni ulteriori da aggiungere a esso. Le associazioni riferite
+agli ordini comprendono bar e ristorante, anche quando il loro nome
+nello schema contiene soltanto la parola "ristorante".
+
+O27 e O29 hanno la stessa frequenza, rispettivamente, di O26 e O28 perché
+si assume una chiusura registrata per ogni ingresso e noleggio.
+Sono operazioni di aggiornamento: le 4.500 uscite non portano a 9.000
+istanze di INGRESSO_PISCINA e le 1.500 restituzioni non raddoppiano
+il volume di NOLEGGIO_PEDALO'.
+
+Per O25, la media di 3 pietanze distinte per ordine produce:
+
+  120 ordini/giorno x 3 = 360 righe di composto_da al giorno;
+  360 x 150 = 54.000 istanze stagionali dell'associazione.
+
+Il numero di esecuzioni di O25 rimane 18.000. Il numero di righe create
+sarà rilevante nella successiva valutazione degli accessi.
+
+Operazioni determinate dall'ipotesi di prima stagione
+
+- O01: 2.500 nuovi clienti / 150 giorni = circa 16,67 registrazioni
+  al giorno. Nelle stagioni successive occorrerà distinguere i nuovi
+  clienti dalle anagrafiche già presenti.
+
+- O30: 15 assunzioni registrate all'avvio, ciascuna con il proprio
+  contratto. Non si presume una distribuzione uniforme nei 150 giorni.
+
+- O19: 15 dipendenti x 240 turni = 3.600 inserimenti di turni;
+  3.600 / 150 = 24 inserimenti/giorno come media equivalente.
+  La ripartizione per area è 6 x 240 = 1.440 turni della spiaggia e
+  9 x 240 = 2.160 turni del bar e ristorante. La frequenza riguarda
+  assegnazioni a fasce, secondo la granularità dichiarata al paragrafo 3.2.1.
+
+- O16: 80 inserimenti all'avvio, di cui 45 del bar e 35 del ristorante.
+  Seguono 0 nuovi inserimenti durante la stagione, come richiesto
+  dall'ipotesi di catalogo invariato. O17 e O18 hanno anch'esse frequenza
+  ordinaria nulla; il catalogo resta di 80 voci.
+
+Ipotesi sulle modifiche
+
+- O02: si assume che il 10% dei 2.500 clienti aggiorni i propri contatti
+  una volta nella stagione: 250 modifiche, equivalenti a 50 al mese.
+
+- O17 e O18: nessuna modifica o disattivazione nel carico stagionale
+  assunto. La presenza di queste funzioni soddisfa il requisito di
+  manutenzione del menu, anche se non sono utilizzate nello scenario
+  quantitativo del catalogo costante. Non si introduce arbitrariamente
+  un numero di modifiche o disattivazioni in contrasto con tale ipotesi.
+
+- O20: si assume una modifica per il 5% dei 3.600 turni registrati:
+  180 modifiche nella stagione, equivalenti a 36 per mese convenzionale
+  oppure a una media di 1,2 al giorno.
+
+Ipotesi sulle consultazioni e sui riepiloghi
+
+Queste frequenze non possono essere ricavate dai volumi delle entità.
+Si adotta il seguente scenario di utilizzo:
+
+- O03: 200 consultazioni dei menu e 40 consultazioni di altri servizi
+  e tariffe al giorno, per 240 esecuzioni complessive.
+
+- O04: 100 ricerche autonome di disponibilità al giorno. Il valore
+  comprende ricerche ripetute e ricerche che non portano a una prenotazione.
+  I controlli interni alle 60 prenotazioni di O05 non si aggiungono a O04.
+
+- O08: 40 consultazioni dello storico personale al giorno.
+
+- O09: 4 consultazioni giornaliere delle prenotazioni da parte del gestore.
+
+- O10: 2 consultazioni dell'occupazione complessiva e 2 consultazioni
+  con dettaglio per tipologia al giorno. Ogni consultazione con dettaglio
+  restituisce insieme le categorie richieste; non si assumono 2 esecuzioni
+  per ciascuna delle tre tipologie.
+
+- O11: 10 consultazioni di recensioni al giorno, complessivamente
+  tra clienti e gestore.
+
+- O12, O22 e O23: una consultazione al mese per ciascun riepilogo,
+  corrispondente a 5 esecuzioni stagionali per operazione.
+
+- O13: una consultazione al giorno, con risultati per bar e ristorante
+  prodotti nella stessa esecuzione.
+
+- O14: 4 consultazioni dello storico del personale al mese.
+
+- O15: 2 consultazioni dei turni al giorno.
+
+- O21 e O24: 2 consultazioni al giorno per ciascuna operazione,
+  rispettivamente per riepilogo degli incassi e monitoraggio dei pagamenti.
+
+L'uso del mese convenzionale per stimare il carico non modifica la
+definizione di "ultimo mese" impiegata nei risultati dell'operazione O12.
+
+
+3.2.5 Precisazioni sulle operazioni statistiche
+
+Occupazione degli ombrelloni - O10
+
+  Occupazione complessiva (%) =
+      (ombrelloni distinti occupati nella data / 150) x 100.
+
+  Occupazione della tipologia t (%) =
+      ombrelloni occupati della tipologia t /
+      ombrelloni esistenti della tipologia t x 100.
+
+Una prenotazione occupa l'ombrellone quando la data esaminata è compresa
+tra DataInizio e DataFine, estremi inclusi, e lo stato non è annullato.
+Si contano ombrelloni distinti, non il numero delle prenotazioni.
+Per una tipologia senza ombrelloni la percentuale non è applicabile.
+Le sole 60 prenotazioni giornaliere non determinano una percentuale media
+di occupazione: sarebbe necessaria anche la loro durata.
+
+Utilizzatori dei servizi - O12
+
+L'operazione conta i clienti registrati distinti per categoria di servizio,
+non gli eventi. Per gli ombrelloni si considerano le prenotazioni valide
+il cui intervallo interseca il mese; per piscina, ordini e noleggi si usa
+la data del rispettivo evento. Bar e ristorante sono distinti.
+Un cliente con cinque ingressi conta come un utilizzatore della piscina.
+Lo stesso cliente può appartenere a più categorie, perciò i conteggi
+per servizio non si sommano per ottenere il totale delle persone uniche.
+Gli eventuali accompagnatori non registrati non sono ricavabili dall'E/R.
+
+Quantità ordinate e media per pietanza - O13 e O22
+
+Per ciascuna pietanza p si definisce q(p) come somma di Quantita negli
+ordini la cui Data appartiene al periodo selezionato.
+
+O13 restituisce le pietanze con q(p) massimo, separatamente per categoria.
+Se non risultano ordini nel periodo, la categoria non ha una pietanza
+più ordinata da segnalare. Sono mantenuti gli eventuali pari merito.
+
+Per O22, in ciascuna categoria si considerano le pietanze offerte per
+almeno un giorno del periodo, comprese quelle con q(p) pari a zero:
+
+  Quantità media = somma dei q(p) / numero delle pietanze considerate.
+
+Si restituiscono le pietanze con q(p) strettamente superiore alla media.
+La media riguarda i totali per pietanza e non le singole righe degli
+ordini. Se la categoria non comprende pietanze nel periodo, non vengono
+prodotti risultati per quella categoria.
+
+Incassi e media giornaliera - O21 e O23
+
+Gli incassi derivano da PAGAMENTO.Importo e da DataPagamento. Non si
+sommano nuovamente gli importi di PRENOTAZIONE o ORDINE e non si usa
+la data del servizio al posto di quella del pagamento.
+
+Per O23, considerando n giorni compresi nell'intervallo selezionato:
+
+  Incasso medio giornaliero = incassi del periodo / n.
+
+Sono incluse nel denominatore anche le giornate senza pagamenti.
+Si restituiscono soltanto i giorni con incasso strettamente superiore
+alla media. Il periodo è riferito alla stagione di apertura assunta;
+la media non è quella degli importi dei singoli pagamenti.
+
+
+3.2.6 Presupposti dello schema per eseguire le operazioni
+
+Le seguenti precisazioni riguardano il supporto dei requisiti nell'E/R
+e devono essere considerate nella successiva traduzione relazionale.
+
+- Pagamenti e recensioni: si mantiene l'interpretazione già dichiarata
+  nella sezione 3.1, per cui ogni istanza riguarda un solo servizio della
+  categoria corrispondente. I collegamenti (1,1) disegnati direttamente
+  su tutti i supertipi devono essere allineati a questa interpretazione.
+
+- Turni: per O15, O19 e O20 è necessario rappresentare la data del turno.
+  Dipendente e soli orari non distinguono turni uguali in giorni diversi.
+
+- Servizi in corso: O26/O27 e O28/O29 separano apertura e chiusura.
+  OrarioUscita di INGRESSO_PISCINA e OraFine di NOLEGGIO_PEDALO' devono
+  quindi poter rimanere temporaneamente non valorizzati fino alla chiusura.
+  Nell'immagine questa opzionalità non è indicata: va resa esplicita,
+  oppure va prevista una rappresentazione equivalente del servizio aperto.
+
+- Menu: DataUscitaMenu deve poter rappresentare una pietanza ancora attiva.
+  Si adotta la convenzione di data di uscita assente fino alla disattivazione.
+  L'intervallo di validità comprende DataIngressoMenu ed esclude il giorno
+  DataUscitaMenu; questa convenzione si usa sia nel menu sia nelle statistiche.
+
+- Tariffe: PIETANZA.Prezzo supporta il prezzo corrente di bar e ristorante.
+  Lo schema mostrato conserva gli importi dei singoli eventi per gli altri
+  servizi, ma non presenta un tariffario esplicito per consultare i prezzi
+  prima della prenotazione o dell'utilizzo. Il requisito di O03 e il calcolo
+  di O05 richiedono quindi una fonte delle tariffe da specificare, per
+  esempio dati di tariffa associati alle risorse o alle loro tipologie.
+  La stima non introduce volumi per nuove entità non presenti nell'E/R.
+
+- Ordini: nella registrazione O25 si assume coerenza tra la categoria
+  dell'ordine e quella delle pietanze. Il collegamento tra i supertipi,
+  da solo, non esprime il vincolo che un ordine del bar contenga soltanto
+  voci del bar e un ordine del ristorante soltanto voci del ristorante.
+
+
+RIFERIMENTI
+
+[1] tracciaElaborato(3).txt, ultima versione allegata: descrizione,
+    obiettivi e funzionalità del sistema per lo stabilimento balneare.
+
+[2] Gruppo1456_Relazione(1).pdf, pagina 15, sezione 3.2:
+    Descrizione delle operazioni principali e stima della loro frequenza.
+
+[3] Gruppo1701_Relazione(1).pdf, pagina 13:
+    Descrizione delle operazioni principali e stima della loro frequenza.
+
+[4] Stima_dei_volumi_Stabilimento_Balneare(2).txt, sezione 3.1,
+    ultima versione fornita dall'utente, usata come base quantitativa.
+
+[5] Immagine dello schema E/R "Stabilimento Balneare/1" fornita
+    nelle richieste precedenti.
