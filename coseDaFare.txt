@@ -1,11 +1,13 @@
 BM_Main:
     Fare ER V
-    Tabella operazioni
+    Tabella operazioni V
+    revisione stima volumi
     schema di navigazione e tabella deegli accessi (come uomo palestra)
     raffinamento schema ER con passaggio a modello relazionale 
     revisione del tutto 
     crere script creazione db 
     revisione script creaizione db
+    creare gli insert
 
 XAMP:
     tirare su tutto

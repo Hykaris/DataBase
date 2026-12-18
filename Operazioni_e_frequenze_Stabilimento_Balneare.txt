@@ -51,9 +51,10 @@ Si mantengono le seguenti medie giornaliere della sezione 3.1:
 - 60 prenotazioni di ombrelloni;
 - 30 ingressi in piscina;
 - 10 noleggi di pedalò;
-- 120 ordini, di cui 90 al bar e 30 al ristorante;
+- 150 ordini complessivi, come indicato nella tavola; la ripartizione per
+  categoria riportata nella stima dei volumi non coincide con questo valore;
 - un pagamento per ogni prenotazione, ingresso, noleggio e ordine;
-- una recensione per il 5% degli eventi di ciascuna categoria.
+- 60 recensioni complessive nella stagione, come indicato nella tavola.
 
 Si assume che ogni ingresso in piscina e ogni noleggio si concludano
 nella stessa giornata e che la chiusura sia registrata nel sistema.
@@ -62,8 +63,9 @@ non si stimano annullamenti. Tutti i servizi risultano saldati a fine
 stagione, pur potendo essere ancora privi di pagamento durante il periodo.
 
 Clienti, personale e catalogo
-Con l'ipotesi aggiuntiva di archivio inizialmente vuoto, i 2.500 clienti
-stimati a fine stagione corrispondono a 2.500 registrazioni nel periodo.
+Con l'ipotesi aggiuntiva di archivio inizialmente vuoto, le 15.000
+registrazioni indicate nella tavola corrispondono a 15.000 clienti nel
+periodo; questo valore prevale sulla stima di 2.500 clienti della sezione 3.1.
 I 15 dipendenti e i rispettivi 15 contratti sono registrati all'avvio;
 il file dei volumi ripartisce l'organico in 6 addetti alla spiaggia e
 9 al bar e ristorante. Ciascun dipendente ha una media di 240 turni
@@ -114,8 +116,6 @@ Nelle descrizioni e nella tavola si usa inoltre:
 Le operazioni O25-O30 rendono esplicite le registrazioni necessarie per
 gestire i servizi e il personale descritti dalla traccia, anche se non
 sono tutte elencate singolarmente tra le funzionalità dell'interfaccia.
-Le recensioni sono riferite a tutte le categorie di servizio, come
-previsto dalla descrizione generale della traccia e dai sottotipi dell'E/R.
 
 
 3.2.2 Definizione delle operazioni
@@ -294,14 +294,12 @@ Risultato: giornate il cui incasso supera l'incasso medio giornaliero del
 periodo. La media comprende tutti i giorni dell'intervallo, anche quelli
 con incasso nullo, e viene calcolata sui pagamenti effettivamente registrati.
 
-O24 - Monitoraggio dei pagamenti
+O24 - Monitoraggio pagamenti per servizio
 Attore: gestore. Modalità: L.
 Dati richiesti: eventuali filtri per cliente, categoria di servizio,
-periodo e stato del pagamento.
-Risultato: elenco dei servizi con relativo pagamento, quando presente,
-e individuazione di quelli ancora privi di pagamento. L'assenza di
-un pagamento è distinta dalla sua presenza; non si introducono pagamenti
-parziali, esclusi dalle ipotesi della stima.
+periodo.
+Risultato: elenco dei servizi con relativo pagamento, suddivisi in base ai 
+filtri tenuti in considerazione
 
 O25 - Registrazione di un ordine del bar o del ristorante
 Attore: gestore o personale addetto, su richiesta del cliente. Modalità: S.
@@ -362,42 +360,43 @@ all'avvio. Il punto separa le migliaia; la virgola indica i decimali.
 
 Cod | M | Operazione                         | Frequenza media            | Tot. stag.
 --------------------------------------------------------------------------------------
-O01 | S | Registrazione cliente              | 2.500/stagione             |      2.500
+O01 | S | Registrazione cliente              | 100/giorno                 |     15.000
 O02 | S | Modifica contatti cliente          | 50/mese                    |        250
 O03 | L | Servizi, menu e prezzi             | 240/giorno                 |     36.000
 O04 | L | Ricerca ombrelloni disponibili     | 100/giorno                 |     15.000
 O05 | S | Registrazione prenotazione         | 60/giorno                  |      9.000
-O06 | S | Registrazione pagamento            | 220/giorno                 |     33.000
-O07 | S | Inserimento recensione             | 11/giorno                  |      1.650
-O08 | L | Storico personale (utente)         | 5/mese                     |         25
-O09 | L | Prenotazioni della giornata        | 4/giorno                   |        600-
-O10 | L | Occupazione totale/per tipologia   | 4/giorno                   |        600-
-O11 | L | Recensioni per servizio            | 10/giorno                  |      1.500
-O12 | L | Utilizzatori dei servizi nel mese  | 1/mese                     |          5-
-O13 | L | Pietanze più ordinate              | 1/giorno                   |        150-
+O06 | S | Registrazione pagamento            | 250/giorno                 |     37.500
+O07 | S | Inserimento recensione             | 3/settimana                |         60
+O08 | L | Storico utente                     | 5/mese                     |         25
+O09 | L | Prenotazioni della giornata        | 2/giorno                   |        300
+O10 | L | Occupazione totale/per tipologia   | 2/giorno                   |        300
+O11 | L | Recensioni per servizio            | 1/giorno                   |        150
+O12 | L | Utilizzatori servizi durante mese  | 1/mese                     |          5
+O13 | L | Pietanze più ordinate              | 1/settimana                |         20
 O14 | L | Storico dipendenti e contratti     | 1/mese                     |          5
 O15 | L | Consultazione turni                | 2/giorno                   |        300
 O16 | S | Inserimento pietanza/bevanda       | 80 all'avvio; 0 in seguito |         80
 O17 | S | Modifica pietanza/bevanda          | 0 nello scenario assunto   |          0
 O18 | S | Disattivazione pietanza/bevanda    | 0 nello scenario assunto   |          0
-O19 | S | Inserimento turno individuale      | 3.600/stagione             |      3.600
-O20 | S | Modifica turno individuale         | 180/stagione               |        180
+O19 | S | Inserimento turno individuale      | 12/settimana per dipendente|      3.600
+O20 | S | Modifica turno individuale         | 2/settimana                |         40
 O21 | L | Riepilogo incassi                  | 1/giorno                   |        150
-O22 | L | Pietanze vendute sopra la media    | 1/mese                     |          5
+O22 | L | Pietanze vendute sopra la media    | 1/settimana                |         20
 O23 | L | Giornate con incassi sopra media   | 1/mese                     |          5
-O24 | S | Registrazione ordine bar/ristorante| 120/giorno                 |     18.000
-O25 | S | Ingresso piscina                   | 30/giorno                  |      4.500
-O26 | S | Uscita piscina                     | 30/giorno                  |      4.500
-O27 | S | Avvio noleggio pedalò              | 10/giorno                  |      1.500
-O28 | S | Restituzione pedalò                | 10/giorno                  |      1.500
-O29 | S | Assunzione e contratto             | 15 all'avvio               |         15
+024 | L | Monitoraggio pagamenti per servizio| 1/giorno                   |        150
+O25 | S | Registrazione ordine bar/ristorante| 150/giorno                 |     22.500
+O26 | S | Ingresso piscina                   | 30/giorno                  |      4.500
+O27 | S | Uscita piscina                     | 30/giorno                  |      4.500
+O28 | S | Avvio noleggio pedalò              | 10/giorno                  |      1.500
+O29 | S | Restituzione pedalò                | 10/giorno                  |      1.500
+O30 | S | Assunzione e contratto             | 15 all'avvio               |         15
 
 Le frequenze giornaliere sono medie di carico, non limiti di servizio.
-Le 16,67 registrazioni di clienti e i 24 inserimenti di turni al giorno
+Le 100 registrazioni di clienti e i 24 inserimenti di turni al giorno
 sono medie equivalenti; i totali di riferimento rimangono rispettivamente
-2.500 e 3.600. La media dei clienti è arrotondata e non va usata
-per ricalcolare il totale. Anche le frequenze di 1,5 o 0,5 recensioni
-al giorno nei sottocasi indicano medie, non esecuzioni frazionarie.
+15.000 e 3.600. Per le recensioni, la tavola riporta 3/settimana e 60
+nella stagione: con i 5 mesi convenzionali, pari a 20 settimane, la
+frequenza settimanale è coerente con il totale stagionale.
 
 
 3.2.4 Motivazione delle frequenze e raccordo con i volumi
@@ -406,48 +405,45 @@ Operazioni determinate dal carico dei servizi
 
   O05: 60 prenotazioni/giorno x 150 giorni = 9.000 prenotazioni.
 
-  O25: (90 ordini bar + 30 ordini ristorante)/giorno x 150 giorni
-       = 13.500 + 4.500 = 18.000 ordini.
+  O25: Registrazione degli ordini:
+       150 ordini/giorno x 150 giorni = 22.500 ordini.
 
   O26: 30 ingressi/giorno x 150 giorni = 4.500 ingressi.
 
   O28: 10 noleggi/giorno x 150 giorni = 1.500 noleggi.
 
-  O06: (60 + 30 + 120 + 10) pagamenti/giorno = 220 pagamenti/giorno;
-       220 x 150 = 33.000 pagamenti nella stagione.
+  O06: 250 pagamenti/giorno e 37.500 nella stagione, come indicato
+       nella tavola. Il totale deriva da 60 prenotazioni, 30 ingressi,
+       150 ordini e 10 noleggi giornalieri:
+       (60 + 30 + 150 + 10) x 150 = 37.500 pagamenti.
 
-  O07: 5% dei servizi di ciascuna categoria:
-       ombrelloni: 60 x 5% = 3 recensioni/giorno, 450 nella stagione;
-       piscina: 30 x 5% = 1,5 recensioni/giorno, 225 nella stagione;
-       ordini: 120 x 5% = 6 recensioni/giorno, 900 nella stagione;
-       pedalò: 10 x 5% = 0,5 recensioni/giorno, 75 nella stagione.
-       Totale: 3 + 1,5 + 6 + 0,5 = 11 recensioni/giorno;
-       11 x 150 = 1.650 recensioni nella stagione.
+  O07: 3 recensioni/settimana e 60 nella stagione, come indicato nella
+       tavola. La frequenza settimanale, applicata ai 5 mesi convenzionali
+       di 30 giorni e quindi a 20 settimane, produce 60 esecuzioni.
 
-Le frequenze delle categorie di O06 e O07 sono una ripartizione del totale,
-non operazioni ulteriori da aggiungere a esso. Le associazioni riferite
-agli ordini comprendono bar e ristorante, anche quando il loro nome
-nello schema contiene soltanto la parola "ristorante".
-
-O27 e O29 hanno la stessa frequenza, rispettivamente, di O26 e O28 perché
+O27 e O29, secondo le descrizioni delle operazioni, hanno la stessa
+frequenza rispettivamente di O26 e O28 perché
 si assume una chiusura registrata per ogni ingresso e noleggio.
 Sono operazioni di aggiornamento: le 4.500 uscite non portano a 9.000
 istanze di INGRESSO_PISCINA e le 1.500 restituzioni non raddoppiano
 il volume di NOLEGGIO_PEDALO'.
 
-Per O25, la media di 3 pietanze distinte per ordine produce:
+O25: Per la registrazione degli ordini,
+la media di 3 pietanze distinte per ordine produce:
 
-  120 ordini/giorno x 3 = 360 righe di composto_da al giorno;
-  360 x 150 = 54.000 istanze stagionali dell'associazione.
+  150 ordini/giorno x 3 = 450 righe di composto_da al giorno;
+  450 x 150 = 67.500 istanze stagionali dell'associazione.
 
-Il numero di esecuzioni di O25 rimane 18.000. Il numero di righe create
-sarà rilevante nella successiva valutazione degli accessi.
+Il numero di esecuzioni stagionali della registrazione degli ordini è
+22.500, come indicato nella tavola. Il numero di righe create sarà
+rilevante nella successiva valutazione degli accessi.
 
 Operazioni determinate dall'ipotesi di prima stagione
 
-- O01: 2.500 nuovi clienti / 150 giorni = circa 16,67 registrazioni
-  al giorno. Nelle stagioni successive occorrerà distinguere i nuovi
-  clienti dalle anagrafiche già presenti.
+- O01: 15.000 nuovi clienti / 150 giorni = 100 registrazioni al giorno.
+  Nelle stagioni successive occorrerà distinguere i nuovi clienti dalle
+  anagrafiche già presenti. Il valore di 15.000 prevale sulla stima di
+  2.500 clienti riportata nella sezione 3.1.
 
 - O30: 15 assunzioni registrate all'avvio, ciascuna con il proprio
   contratto. Non si presume una distribuzione uniforme nei 150 giorni.
@@ -465,8 +461,9 @@ Operazioni determinate dall'ipotesi di prima stagione
 
 Ipotesi sulle modifiche
 
-- O02: si assume che il 10% dei 2.500 clienti aggiorni i propri contatti
-  una volta nella stagione: 250 modifiche, equivalenti a 50 al mese.
+- O02: si assumono 250 modifiche dei contatti nella stagione, equivalenti
+  a 50 al mese come indicato nella tavola. Rispetto ai 15.000 clienti
+  associati alla frequenza di O01, corrispondono a circa l'1,67%.
 
 - O17 e O18: nessuna modifica o disattivazione nel carico stagionale
   assunto. La presenza di queste funzioni soddisfa il requisito di
@@ -474,9 +471,8 @@ Ipotesi sulle modifiche
   quantitativo del catalogo costante. Non si introduce arbitrariamente
   un numero di modifiche o disattivazioni in contrasto con tale ipotesi.
 
-- O20: si assume una modifica per il 5% dei 3.600 turni registrati:
-  180 modifiche nella stagione, equivalenti a 36 per mese convenzionale
-  oppure a una media di 1,2 al giorno.
+- O20: 2 modifiche/settimana e 40 nella stagione, come indicato nella
+  tavola. Il totale equivale a circa l'1,11% dei 3.600 turni inseriti.
 
 Ipotesi sulle consultazioni e sui riepiloghi
 
@@ -490,30 +486,33 @@ Si adotta il seguente scenario di utilizzo:
   comprende ricerche ripetute e ricerche che non portano a una prenotazione.
   I controlli interni alle 60 prenotazioni di O05 non si aggiungono a O04.
 
-- O08: 40 consultazioni dello storico personale al giorno.
+- O08: 5 consultazioni dello storico personale al mese, corrispondenti
+  a 25 esecuzioni nella stagione convenzionale di 5 mesi.
 
-- O09: 4 consultazioni giornaliere delle prenotazioni da parte del gestore.
+- O09: 2 consultazioni giornaliere delle prenotazioni da parte del gestore.
 
-- O10: 2 consultazioni dell'occupazione complessiva e 2 consultazioni
-  con dettaglio per tipologia al giorno. Ogni consultazione con dettaglio
-  restituisce insieme le categorie richieste; non si assumono 2 esecuzioni
-  per ciascuna delle tre tipologie.
+- O10: 2 consultazioni con dettaglio per tipologia al giorno. Ogni consultazione
+ con dettaglio restituisce insieme le categorie richieste; non si assumono 2 
+ esecuzioni per ciascuna delle tre tipologie.
 
-- O11: 10 consultazioni di recensioni al giorno, complessivamente
+- O11: una consultazione di recensioni al giorno, complessivamente
   tra clienti e gestore.
 
-- O12, O22 e O23: una consultazione al mese per ciascun riepilogo,
+- O12 e O23: una consultazione al mese per ciascun riepilogo,
   corrispondente a 5 esecuzioni stagionali per operazione.
 
-- O13: una consultazione al giorno, con risultati per bar e ristorante
-  prodotti nella stessa esecuzione.
+- O13 e O22: una consultazione alla settimana per ciascuna operazione,
+  corrispondente a 20 esecuzioni stagionali come indicato nella tavola.
 
-- O14: 4 consultazioni dello storico del personale al mese.
+- O14: una consultazione dello storico del personale al mese,
+  corrispondente a 5 esecuzioni stagionali.
 
 - O15: 2 consultazioni dei turni al giorno.
 
-- O21 e O24: 2 consultazioni al giorno per ciascuna operazione,
-  rispettivamente per riepilogo degli incassi e monitoraggio dei pagamenti.
+- O21: una consultazione al giorno per il riepilogo degli incassi.
+  Il monitoraggio dei pagamenti descritto come O24 non è quantificato
+  separatamente nella tavola, la cui riga O24 indica la registrazione
+  degli ordini.
 
 L'uso del mese convenzionale per stimare il carico non modifica la
 definizione di "ultimo mese" impiegata nei risultati dell'operazione O12.
