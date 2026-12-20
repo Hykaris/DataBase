@@ -1,14 +1,15 @@
 BM_Main:
     Fare ER V
-    stima volumi 
+    stima volumi V
     Tabella operazioni V
     raffinamento schema ER V 
-    schema di navigazione e tabella deegli accessi (come uomo palestra)
-    passaggio a modello relazionale 
-    
+    schema di navigazione e tabella deegli accessi (come uomo palestra) V
+    passaggio a modello relazionale V
+    raffinamento er (pezzo relazione che manca)
+
     crere script creazione db 
     revisione script creaizione db
-    creare gli insert
+    creare gli insert db
 
 XAMP:
     tirare su tutto
