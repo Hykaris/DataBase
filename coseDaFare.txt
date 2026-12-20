@@ -1,10 +1,11 @@
 BM_Main:
     Fare ER V
+    stima volumi 
     Tabella operazioni V
-    revisione stima volumi
+    raffinamento schema ER V 
     schema di navigazione e tabella deegli accessi (come uomo palestra)
-    raffinamento schema ER con passaggio a modello relazionale 
-    revisione del tutto 
+    passaggio a modello relazionale 
+    
     crere script creazione db 
     revisione script creaizione db
     creare gli insert

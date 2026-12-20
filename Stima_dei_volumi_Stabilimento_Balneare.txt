@@ -74,7 +74,7 @@ Il punto nei valori numerici è il separatore delle migliaia.
 Concetto                         | Costrutto |     Volume
 ---------------------------------+-----------+-----------
 OMBRELLONE                       |     E     |        150
-CLIENTE                          |     E     |      2.500
+CLIENTE                          |     E     |     15.000
 PRENOTAZIONE                     |     E     |      9.000
 INGRESSO_PISCINA                 |     E     |      4.500
 PEDALO'                          |     E     |         10
@@ -90,11 +90,11 @@ PAGAMENTO_OMBRELLONE             |     E     |      9.000
 PAGAMENTO_PISCINA                |     E     |      4.500
 PAGAMENTO_ORDINE                 |     E     |     18.000
 PAGAMENTO_PEDALO                 |     E     |      1.500
-RECENSIONE                       |     E     |      1.650
-RECENSIONE_OMBRELLONE            |     E     |        450
-RECENSIONE_PISCINA               |     E     |        225
-RECENSIONE_ORDINE                |     E     |        900
-RECENSIONE_PEDALO                |     E     |         75
+RECENSIONE                       |     E     |         60
+RECENSIONE_OMBRELLONE            |     E     |         18
+RECENSIONE_PISCINA               |     E     |          9
+RECENSIONE_ORDINE                |     E     |         27
+RECENSIONE_PEDALO                |     E     |          6
 DIPENDENTE                       |     E     |         15
 CONTRATTO                        |     E     |         15
 TURNO                            |     E     |      3.600
